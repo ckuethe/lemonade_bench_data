@@ -1,0 +1,264 @@
+{
+  "OS Version": "Linux-7.0.0-22-generic (Ubuntu 26.04)",
+  "Physical Memory": "62.71 GB",
+  "Processor": "AMD Ryzen 9 5900XT 16-Core Processor",
+  "devices": {
+    "amd_gpu": [
+      {
+        "available": true,
+        "family": "gfx110X",
+        "name": "110000",
+        "virtual_mem_gb": 31.4,
+        "vram_gb": 20.0
+      }
+    ],
+    "amd_npu": {
+      "available": false,
+      "error": "No NPU device found with amdxdna driver",
+      "family": "",
+      "name": "AMD Ryzen 9 5900XT 16-Core Processor",
+      "utilization": 0.0
+    },
+    "cpu": {
+      "available": true,
+      "cores": 16,
+      "family": "x86_64",
+      "name": "AMD Ryzen 9 5900XT 16-Core Processor",
+      "threads": 32
+    },
+    "nvidia_gpu": [
+      {
+        "available": false,
+        "error": "No NVIDIA discrete GPU found",
+        "name": ""
+      }
+    ]
+  },
+  "no_fetch_executables": false,
+  "recipes": {
+    "flm": {
+      "backends": {
+        "npu": {
+          "action": "",
+          "devices": [],
+          "message": "Requires AMD XDNA 2 AMD NPU",
+          "state": "unsupported"
+        }
+      }
+    },
+    "kokoro": {
+      "backends": {
+        "cpu": {
+          "action": "",
+          "devices": [
+            "cpu"
+          ],
+          "download_filename": "kokoros-linux-x86_64.tar.gz",
+          "message": "",
+          "release_url": "https://github.com/lemonade-sdk/Kokoros/releases/tag/b17",
+          "state": "installed",
+          "version": "b17"
+        },
+        "metal": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "message": "Requires macOS",
+          "release_url": "https://github.com/lemonade-sdk/Kokoros/releases/tag/b17",
+          "state": "unsupported",
+          "version": "b17"
+        }
+      },
+      "default_backend": "cpu"
+    },
+    "llamacpp": {
+      "backends": {
+        "cpu": {
+          "action": "lemonade backends install llamacpp:cpu",
+          "devices": [
+            "cpu"
+          ],
+          "download_filename": "llama-b9585-bin-ubuntu-x64.tar.gz",
+          "message": "Backend is supported but not installed.",
+          "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b9585",
+          "state": "installable",
+          "version": "b9585"
+        },
+        "cuda": {
+          "action": "",
+          "devices": [],
+          "message": "Unsupported GPU",
+          "state": "unsupported"
+        },
+        "metal": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "message": "Requires macOS",
+          "state": "unsupported"
+        },
+        "rocm": {
+          "action": "",
+          "devices": [
+            "amd_gpu"
+          ],
+          "download_filename": "llama-b9631-bin-ubuntu-rocm-7.13-x64.tar.gz",
+          "message": "",
+          "release_url": "https://github.com/lemonade-sdk/llama.cpp/releases/tag/b9631",
+          "state": "installed",
+          "version": "b9631"
+        },
+        "system": {
+          "action": "",
+          "devices": [
+            "cpu"
+          ],
+          "message": "llama-server not found in PATH",
+          "release_url": "https://github.com//releases/tag/",
+          "state": "unsupported"
+        },
+        "vulkan": {
+          "action": "",
+          "devices": [
+            "amd_gpu",
+            "cpu"
+          ],
+          "download_filename": "llama-b9632-bin-ubuntu-vulkan-x64.tar.gz",
+          "message": "",
+          "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b9632",
+          "state": "installed",
+          "version": "b9632"
+        }
+      },
+      "default_backend": "vulkan"
+    },
+    "ryzenai-llm": {
+      "backends": {
+        "npu": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "download_filename": "ryzenai-server.zip",
+          "message": "Requires Windows",
+          "release_url": "https://github.com/lemonade-sdk/ryzenai-server/releases/tag/v1.7.0",
+          "state": "unsupported",
+          "version": "v1.7.0"
+        }
+      }
+    },
+    "sd-cpp": {
+      "backends": {
+        "cpu": {
+          "action": "lemonade backends install sd-cpp:cpu",
+          "devices": [
+            "cpu"
+          ],
+          "download_filename": "sd-master-1f9ee88-bin-Linux-Ubuntu-24.04-x86_64.zip",
+          "message": "Backend is supported but not installed.",
+          "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-672-1f9ee88",
+          "state": "installable",
+          "version": "master-672-1f9ee88"
+        },
+        "cuda": {
+          "action": "",
+          "devices": [],
+          "message": "Unsupported GPU",
+          "state": "unsupported"
+        },
+        "metal": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "message": "Requires macOS",
+          "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-672-1f9ee88",
+          "state": "unsupported",
+          "version": "master-672-1f9ee88"
+        },
+        "rocm": {
+          "action": "",
+          "devices": [
+            "amd_gpu"
+          ],
+          "download_filename": "sd-master-1f9ee88-bin-Linux-Ubuntu-24.04-x86_64-rocm-7.13.0.zip",
+          "message": "",
+          "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-672-1f9ee88",
+          "state": "installed",
+          "version": "master-672-1f9ee88"
+        },
+        "vulkan": {
+          "action": "",
+          "devices": [
+            "amd_gpu",
+            "cpu"
+          ],
+          "download_filename": "sd-master-bb90bfa-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+          "message": "",
+          "release_url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-703-bb90bfa",
+          "state": "installed",
+          "version": "master-703-bb90bfa"
+        }
+      },
+      "default_backend": "rocm"
+    },
+    "vllm": {
+      "backends": {
+        "rocm": {
+          "action": "lemonade backends install vllm:rocm",
+          "devices": [
+            "amd_gpu"
+          ],
+          "download_filename": "vllm0.20.1-rocm7.12.0-gfx110X-x64.tar.gz",
+          "message": "Backend update is required before use.",
+          "release_url": "https://github.com/lemonade-sdk/vllm-rocm/releases/tag/vllm0.20.1-rocm7.12.0-gfx110X",
+          "state": "update_required",
+          "version": "vllm0.20.1-rocm7.12.0-gfx110X"
+        }
+      },
+      "default_backend": "rocm"
+    },
+    "whispercpp": {
+      "backends": {
+        "cpu": {
+          "action": "",
+          "devices": [
+            "cpu"
+          ],
+          "download_filename": "whisper-v1.8.4-linux-cpu-x86_64.tar.gz",
+          "message": "",
+          "release_url": "https://github.com/lemonade-sdk/whisper.cpp-builds/releases/tag/v1.8.4",
+          "state": "installed",
+          "version": "v1.8.4"
+        },
+        "metal": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "download_filename": "whisper-v1.8.4-darwin-metal-arm64.tar.gz",
+          "message": "Requires macOS",
+          "release_url": "https://github.com/lemonade-sdk/whisper.cpp-builds/releases/tag/v1.8.4",
+          "state": "unsupported",
+          "version": "v1.8.4"
+        },
+        "npu": {
+          "action": "",
+          "can_uninstall": true,
+          "devices": [],
+          "message": "Requires Windows",
+          "state": "unsupported"
+        },
+        "vulkan": {
+          "action": "",
+          "devices": [
+            "cpu"
+          ],
+          "download_filename": "whisper-v1.8.4-linux-vulkan-x86_64.tar.gz",
+          "message": "",
+          "release_url": "https://github.com/lemonade-sdk/whisper.cpp-builds/releases/tag/v1.8.4",
+          "state": "installed",
+          "version": "v1.8.4"
+        }
+      },
+      "default_backend": "cpu"
+    }
+  }
+}
